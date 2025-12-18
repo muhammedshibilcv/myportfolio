@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shibil's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .social-icon {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+        #badge {
+            transition: opacity 0.3s ease;
+        }
+        .profile-photo {
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1.5rem;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: #3b82f6;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            border: 2px solid #3b82f6;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <nav class="fixed top-0 w-full bg-white dark:bg-gray-800 shadow-md z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">My Portfolio</h1>
+            <div class="space-x-4">
+                <a href="#home" class="hover:text-blue-500 transition-colors">Home</a>
+                <a href="#about" class="hover:text-blue-500 transition-colors">About</a>
+                <a href="#projects" class="hover:text-blue-500 transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-blue-500 transition-colors">Skills</a>
+                <a href="#certifications" class="hover:text-blue-500 transition-colors">Certifications</a>
+                <a href="#timeline" class="hover:text-blue-500 transition-colors">Timeline</a>
+                <a href="#contact" class="hover:text-blue-500 transition-colors">Contact</a>
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="sun" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        <path id="moon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <section id="home"
+        class="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+        <div class="container mx-auto px-4 text-center section">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">Muhammed Shibil</h2>
+            <p class="text-lg md:text-xl mb-6">Software Developer | Python Full Stack Development</p>
+            <a href="#projects"
+                class="inline-block bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition">Explore
+                My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-gray-100 dark:bg-gray-900">
+    <div class="container mx-auto px-4 section">
+        <h2 class="text-3xl font-bold text-center mb-10">About Me</h2>
+
+        <div class="flex flex-col items-center">
+            <img src="docs/myphoto.jpg"
+                class="profile-photo w-32 h-32 md:w-40 md:h-40 rounded-full shadow-md mb-8 object-cover"
+                alt="Muhammed Shibil">
+
+            <div class="max-w-3xl mx-auto text-left space-y-10">
+
+                <!-- Short Bio -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">Short Bio</h3>
+                    <p class="text-lg leading-relaxed">
+                        Hi, I’m Muhammed Shibil, a Full Stack Developer specializing in
+                        <strong>Python, Django, and Angular</strong>. I focus on building
+                        dynamic, user-friendly, and database-driven web applications by
+                        combining clean backend logic, RESTful APIs, and responsive frontend design.
+                        I’m passionate about solving real-world problems through code and continuously
+                        improving my skills through hands-on projects and mentorship.
+                    </p>
+                </div>
+
+                <!-- Vision / Mission -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">Vision & Mission</h3>
+                    <p class="text-lg leading-relaxed">
+                        To grow into a reliable and impactful software developer by building
+                        scalable and maintainable applications, continuously learning modern
+                        technologies, and contributing to real-world solutions that create value-driven
+                        by skills, consistency, and practical experience rather than
+                        just formal degrees.
+                    </p>
+                </div>
+
+                <!-- My Story -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">My Story</h3>
+                    <p class="text-lg leading-relaxed">
+                        My journey into software development began with the belief that practical
+                        skills matter more than theory alone. Instead of following a traditional
+                        academic path, I chose structured training and mentorship in Python,
+                        Django, and Angular full stack development.
+                        <br><br>
+                        Through real-world projects, I worked on frontend development, backend logic,
+                        REST API integration, and database handling using SQL and PostgreSQL.
+                        These experiences helped me understand how complete web systems are built,
+                        improved, and maintained in real production environments.
+                    </p>
+                </div>
+
+                <!-- Goals -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">My Goals</h3>
+                    <ul class="list-disc list-inside text-lg space-y-2">
+                        <li>Secure an internship or entry-level Full Stack / Backend Developer role</li>
+                        <li>Strengthen expertise in Python, Django, REST APIs, and PostgreSQL</li>
+                        <li>Build production-ready applications that solve real-world problems</li>
+                        <li>Grow into a skilled full-stack engineer through continuous learning and real-world experience</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section id="projects" class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-4 section">
+        <h2 class="text-3xl font-bold text-center mb-8">My Projects</h2>
+        <div class="mb-8 flex justify-center space-x-4">
+            </div>
+
+        <div class="flex justify-center">
+            <div class="project-card bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md max-w-2xl w-full text-center" data-category="all">
+                <h3 class="text-xl font-semibold mb-2">Course Platform</h3>
+                <p class="mb-2"><strong>Tools:</strong> Python, Django, HTML, CSS, SQL</p>
+                <p class="text-gray-700 dark:text-gray-300">
+                    <strong>Description:</strong> Built a tech-based online learning platform where users can register, authenticate using OAuth and custom Django authentication, and learn various programming languages and frameworks. Implemented user profile customization and designed a PostgreSQL-backed database to securely manage user and platform data.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="skills" class="py-20 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto px-4 section">
+            <h2 class="text-3xl font-bold text-center mb-8">Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fab fa-python text-3xl text-blue-500 mb-2"></i>
+                    <p>Python</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <img src="docs/django-svgrepo-com.svg" alt="django" class="w-10 h-10 mx-auto mb-2" />
+                    <p>Django</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <img src="docs/angular-svgrepo-com.svg" alt="angular" class="w-10 h-10 mx-auto mb-2" />
+                    <p>Angular</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fab fa-html5 text-3xl text-blue-500 mb-2"></i>
+                    <p>HTML</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fab fa-css3-alt text-3xl text-blue-500 mb-2"></i>
+                    <p>CSS</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fab fa-js text-3xl text-blue-500 mb-2"></i>
+                    <p>JavaScript</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <img src="docs/typescript-svgrepo-com.svg" alt="" class="w-10 h-10 mx-auto mb-2">
+                    <p>TypeScript</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i data-lucide="database" class="w-10 h-10 text-blue-500 mx-auto mb-2"></i>
+                    <p>SQL</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fab fa-git-alt text-3xl text-blue-500 mb-2"></i>
+                    <p>Git & GitHub</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fas fa-users text-3xl text-blue-500 mb-2"></i>
+                    <p>Teamwork</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fas fa-comments text-3xl text-blue-500 mb-2"></i>
+                    <p>Communication</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md text-center">
+                    <i class="fas fa-sync-alt text-3xl text-blue-500 mb-2"></i>
+                    <p>Adaptability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="certifications" class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-4 section">
+        <h2 class="text-3xl font-bold text-center mb-8">Certifications & Education</h2>
+
+        <div class="max-w-2xl mx-auto space-y-6">
+
+            <!-- Full Stack Course -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">
+                    Python Django Angular Full Stack Development
+                </h3>
+                <p class="mb-2"><strong>Institute:</strong> Technodot Academy</p>
+                <p>
+                    Completed full stack development training covering Python (OOP concepts), Django, REST APIs, HTML, CSS, SQL, and Angular. Built real-world projects including a course platform with authentication and PostgreSQL database integration.
+                </p>
+            </div>
+
+            <!-- Bridgeon -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">
+                    Full Stack Development Training
+                </h3>
+                <p class="mb-2"><strong>Institute:</strong> Bridgeon Solutions</p>
+                <p>
+                    Learned web development fundamentals including HTML, CSS, Python basics,
+                    database concepts, and project-oriented development.
+                </p>
+            </div>
+
+            <!-- NIOS + Data Entry Combined -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">
+                    Higher Secondary Education (Plus Two)
+                </h3>
+                <p class="mb-2"><strong>Board:</strong> National Institute of Open Schooling (NIOS)</p>
+                <p>
+                    Completed Plus Two education while simultaneously undergoing
+                    Data Entry & Office Automation training, gaining practical skills in
+                    Microsoft Excel, Word, and PowerPoint for documentation and data handling.
+                </p>
+            </div>
+
+            <!-- SSLC -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">
+                    Secondary School Leaving Certificate (SSLC)
+                </h3>
+                <p class="mb-2"><strong>Board:</strong> Kerala State Board of Examination</p>
+                <p>
+                    Completed secondary education with strong academic foundations.
+                </p>
+            </div>
+        </div>
+
+        <section id="internship" class="py-20 bg-gray-50 dark:bg-gray-900">
+    <div class="container mx-auto px-4 section">
+        <h2 class="text-3xl font-bold text-center mb-8">Internship Experience</h2>
+
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md">
+
+                <h3 class="text-xl font-semibold mb-1">
+                    Full Stack Developer Intern
+                </h3>
+
+                <p class="mb-2">
+                    <strong>Company:</strong> Febno Technologies
+                </p>
+
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                    <li>
+                        Worked on real-world web applications using
+                        <strong>Angular</strong> and <strong>Django</strong>.
+                    </li>
+                    <li>
+                        Assisted in migrating specific application modules from
+                        <strong>Angular v16 to Angular v20</strong>, resolving compatibility
+                        issues and updating deprecated features.
+                    </li>
+                    <li>
+                        Improved UI behavior and component structure by refactoring
+                        Angular components and services.
+                    </li>
+                    <li>
+                        Contributed to backend development using <strong>Django</strong>,
+                        including authentication-related features and database interactions.
+                    </li>
+                    <li>
+                        Collaborated with developers to debug issues, test changes,
+                        and ensure smooth functionality across frontend and backend.
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+    </div>
+</section>
+
+    <section id="timeline" class="py-20 bg-gray-100 dark:bg-gray-900">
+    <div class="container mx-auto px-4 section">
+        <h2 class="text-3xl font-bold text-center mb-8">My Journey</h2>
+
+        <div class="max-w-2xl mx-auto space-y-8">
+
+            <!-- SSLC -->
+            <div class="timeline-item">
+                <h3 class="text-xl font-semibold mb-2">
+                    2021: Secondary School (SSLC)
+                </h3>
+                <p>
+                    Completed SSLC under the Kerala State Board of Examination,
+                    building a strong academic foundation.
+                </p>
+            </div>
+
+            <!-- Plus Two -->
+            <div class="timeline-item">
+                <h3 class="text-xl font-semibold mb-2">
+                    2023: Higher Secondary Education (Plus Two)
+                </h3>
+                <p>
+                    Completed Plus Two through the National Institute of Open Schooling (NIOS).
+                    Alongside academics, pursued practical skill development in
+                    Data Entry & Office Automation.
+                </p>
+            </div>
+
+            <!-- Bridgeon -->
+            <div class="timeline-item">
+                <h3 class="text-xl font-semibold mb-2">
+                    2024: Entry into IT & Web Development
+                </h3>
+                <p>
+                    Began my journey into software development at Bridgeon Solutions,
+                    learning web development fundamentals including HTML, CSS,
+                    Python basics, and database concepts.
+                </p>
+            </div>
+
+            <!-- Technodot -->
+            <div class="timeline-item">
+                <h3 class="text-xl font-semibold mb-2">
+                    2025: Full Stack Development Training
+                </h3>
+                <p>
+                    Joined Technodot Academy for Python Django Angular Full Stack Development.
+                    Built real-world projects and strengthened skills in backend,
+                    frontend, and database-driven applications.
+                </p>
+            </div>
+
+            <!-- Internship -->
+            <div class="timeline-item">
+                <h3 class="text-xl font-semibold mb-2">
+                    2025: Full Stack Developer Internship
+                </h3>
+                <p>
+                    Completed a Full Stack Developer internship at Febno Technologies,
+                    working with Angular and Django, including module-level migration
+                    from Angular v16 to v20 and backend feature contributions.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="contact" class="py-20 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto px-4 section">
+            <h2 class="text-3xl font-bold text-center mb-8">Get in Touch</h2>
+            <div class="max-w-lg mx-auto">
+                <div class="text-center mb-6">
+                    <a href="docs/Muhammed_Shibil_CV.pdf" download
+                        class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i class="fas fa-download mr-2"></i> Download My Resume
+                    </a>
+                </div>
+                <!-- <div class="flex justify-center space-x-6 mb-6">
+                    <a href="https://github.com/muhammedshibilcv" target="_blank"
+                        class="social-icon text-gray-600 dark:text-gray-300 hover:text-blue-500">
+                        <i class="fab fa-github fa-2x"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/muhammedshibilcv" target="_blank"
+                        class="social-icon text-gray-600 dark:text-gray-300 hover:text-blue-500">
+                        <i class="fab fa-linkedin fa-2x"></i>
+                    </a>
+                </div> -->
+                <div id="badge" class="hidden text-center bg-green-500 text-white p-4 rounded-lg">
+                    Congrats! You've explored the entire portfolio!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#111827] py-10 text-gray-400">
+    <div class="container mx-auto px-4 text-center">
+        <div class="flex justify-center items-center space-x-6 mb-6">
+            <a href="https://github.com/muhammedshibilcv" target="_blank"
+                class="social-icon text-gray-400 hover:text-white transition-colors">
+                <i class="fab fa-github fa-2x"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/muhammedshibilcv" target="_blank"
+                class="social-icon text-gray-400 hover:text-blue-500 transition-colors">
+                <i class="fab fa-linkedin fa-2x"></i>
+            </a>
+        </div>
+
+        <p class="text-sm font-medium tracking-wide">
+            &copy; 2025 Muhammed Shibil. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+    <script>
+lucide.createIcons();
+</script>
+
+    <script>
+        const PortfolioApp = {
+            initDarkMode: function () {
+                const themeToggle = document.getElementById('theme-toggle');
+                const sunIcon = document.getElementById('sun');
+                const moonIcon = document.getElementById('moon');
+                const currentTheme = localStorage.getItem('theme') || 'light';
+
+                if (currentTheme === 'dark') {
+                    document.body.classList.add('dark');
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark');
+                    sunIcon.classList.toggle('hidden');
+                    moonIcon.classList.toggle('hidden');
+                    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+                });
+            },
+            initSectionAnimations: function () {
+                const sections = document.querySelectorAll('.section');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            },
+
+
+            initExplorationBadge: function () {
+                const visitedSections = new Set();
+                const sections = document.querySelectorAll('.section');
+                const badgeEl = document.getElementById('badge');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            visitedSections.add(entry.target.id);
+                            if (visitedSections.size === sections.length) {
+                                badgeEl.classList.remove('hidden');
+                            }
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                sections.forEach(section => observer.observe(section));
+            },
+
+            initProjectFiltering: function () {
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                const projectCards = document.querySelectorAll('.project-card');
+
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+
+                        filterButtons.forEach(btn => btn.classList.remove('active', 'bg-blue-600', 'text-white'));
+                        button.classList.add('active', 'bg-blue-600', 'text-white');
+
+                        const category = button.dataset.category;
+                        projectCards.forEach(card => {
+                            if (category === 'all' || card.dataset.category === category) {
+                                card.classList.remove('hidden');
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        });
+                    });
+                });
+            },
+            init: function () {
+                this.initDarkMode();
+                this.initSectionAnimations();
+                this.initExplorationBadge();
+                this.initProjectFiltering();
+            }
+        };
+        PortfolioApp.init();
+    </script>
+</body>
+
+</html>
